@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Digital Modern</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: var(--light-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        /* Menu Styles */
+        .menu-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            width: 100%;
+            max-width: 900px;
+            box-shadow: var(--shadow);
+        }
+        
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .menu-tab {
+            padding: 12px 25px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .menu-tab:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+        
+        .menu-tab.active {
+            background-color: var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .menu-content {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            min-height: 300px;
+        }
+        
+        .menu-panel {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .menu-panel.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Digital Clock Styles */
+        .clock-container {
+            background-color: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .time-display {
+            font-size: 5.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(52, 152, 219, 0.8);
+            letter-spacing: 3px;
+        }
+        
+        .date-display {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .clock-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .control-btn {
+            padding: 12px 25px;
+            background-color: var(--secondary-color);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .control-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(41, 128, 185, 0.4);
+        }
+        
+        .control-btn.stop {
+            background-color: var(--accent-color);
+        }
+        
+        .control-btn.stop:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Menu Panel Content */
+        .panel-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--light-color);
+            text-align: center;
+        }
+        
+        .panel-content {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .settings-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--secondary-color);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        
+        .timezone-select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        
+        .timezone-select option {
+            background-color: var(--dark-color);
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            width: 100%;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .time-display {
+                font-size: 3.5rem;
+            }
+            
+            .date-display {
+                font-size: 1.4rem;
+            }
+            
+            .clock-container {
+                padding: 25px;
+            }
+            
+            .menu-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu-tab {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .time-display {
+                font-size: 2.8rem;
+            }
+            
+            .control-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .clock-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="far fa-clock"></i> Jam Digital Modern</h1>
+            <p class="subtitle">Waktu yang tepat untuk setiap aktivitas Anda</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="clock-container">
+                <div class="date-display" id="dateDisplay">Sabtu, 15 Juli 2023</div>
+                <div class="time-display" id="timeDisplay">00:00:00</div>
+                <div class="clock-controls">
+                    <button class="control-btn" id="themeToggle">
+                        <i class="fas fa-moon"></i> Tema Gelap
+                    </button>
+                    <button class="control-btn stop" id="stopwatchToggle">
+                        <i class="fas fa-stopwatch"></i> Stopwatch
+                    </button>
+                    <button class="control-btn" id="alarmToggle">
+                        <i class="fas fa-bell"></i> Atur Alarm
+                    </button>
+                </div>
+            </div>
+            
+            <div class="menu-container">
+                <div class="menu-tabs">
+                    <button class="menu-tab active" data-tab="settings">
+                        <i class="fas fa-cog"></i> Pengaturan
+                    </button>
+                    <button class="menu-tab" data-tab="timezones">
+                        <i class="fas fa-globe-asia"></i> Zona Waktu
+                    </button>
+                    <button class="menu-tab" data-tab="alarms">
+                        <i class="fas fa-bell"></i> Alarm
+                    </button>
+                    <button class="menu-tab" data-tab="stopwatch">
+                        <i class="fas fa-stopwatch"></i> Stopwatch
+                    </button>
+                    <button class="menu-tab" data-tab="about">
+                        <i class="fas fa-info-circle"></i> Tentang
+                    </button>
+                </div>
+                
+                <div class="menu-content">
+                    <!-- Panel Pengaturan -->
+                    <div class="menu-panel active" id="settings-panel">
+                        <h2 class="panel-title"><i class="fas fa-cog"></i> Pengaturan Jam</h2>
+                        <div class="panel-content">
+                            <div class="settings-option">
+                                <span>Tampilkan Detik</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="showSeconds" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-option">
+                                <span>Format 24 Jam</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="format24h" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-option">
+                                <span>Efek Glow</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="glowEffect" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel Zona Waktu -->
+                    <div class="menu-panel" id="timezones-panel">
+                        <h2 class="panel-title"><i class="fas fa-globe-asia"></i> Zona Waktu</h2>
+                        <div class="panel-content">
+                            <p>Pilih zona waktu yang ingin ditampilkan:</p>
+                            <select class="timezone-select" id="timezoneSelect">
+                                <option value="local">Waktu Lokal (Indonesia)</option>
+                                <option value="UTC">UTC (Waktu Universal)</option>
+                                <option value="America/New_York">New York, USA</option>
+                                <option value="Europe/London">London, UK</option>
+                                <option value="Asia/Tokyo">Tokyo, Jepang</option>
+                                <option value="Australia/Sydney">Sydney, Australia</option>
+                            </select>
+                            <div id="timezoneDisplay" style="margin-top: 20px; padding: 15px; background-color: rgba(255,255,255,0.08); border-radius: 10px;">
+                                <p>Zona waktu saat ini: <strong>Waktu Indonesia Barat (WIB)</strong></p>
+                                <p>UTC Offset: <strong>UTC+7</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel Alarm -->
+                    <div class="menu-panel" id="alarms-panel">
+                        <h2 class="panel-title"><i class="fas fa-bell"></i> Pengaturan Alarm</h2>
+                        <div class="panel-content">
+                            <p>Atur alarm untuk waktu tertentu:</p>
+                            <div style="display: flex; gap: 10px; margin-top: 20px; align-items: center;">
+                                <input type="time" id="alarmTime" style="padding: 12px; border-radius: 10px; border: none; background-color: rgba(255,255,255,0.15); color: white; font-size: 1rem;">
+                                <button class="control-btn" id="setAlarmBtn"><i class="fas fa-plus"></i> Set Alarm</button>
+                            </div>
+                            <div id="alarmList" style="margin-top: 25px;">
+                                <p>Tidak ada alarm yang diatur</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel Stopwatch -->
+                    <div class="menu-panel" id="stopwatch-panel">
+                        <h2 class="panel-title"><i class="fas fa-stopwatch"></i> Stopwatch</h2>
+                        <div class="panel-content" style="text-align: center;">
+                            <div style="font-size: 4rem; font-weight: bold; margin: 20px 0;" id="stopwatchDisplay">00:00:00.0</div>
+                            <div style="display: flex; justify-content: center; gap: 15px;">
+                                <button class="control-btn" id="startStopwatch"><i class="fas fa-play"></i> Mulai</button>
+                                <button class="control-btn" id="pauseStopwatch"><i class="fas fa-pause"></i> Jeda</button>
+                                <button class="control-btn stop" id="resetStopwatch"><i class="fas fa-redo"></i> Reset</button>
+                            </div>
+                            <div id="lapTimes" style="margin-top: 25px; max-height: 200px; overflow-y: auto;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel Tentang -->
+                    <div class="menu-panel" id="about-panel">
+                        <h2 class="panel-title"><i class="fas fa-info-circle"></i> Tentang Jam Digital</h2>
+                        <div class="panel-content">
+                            <p>Aplikasi Jam Digital ini menampilkan waktu secara real-time dengan berbagai fitur:</p>
+                            <ul style="margin: 15px 0 15px 20px;">
+                                <li>Jam digital dengan akurasi tinggi</li>
+                                <li>Penampilan tanggal lengkap</li>
+                                <li>Pengaturan zona waktu global</li>
+                                <li>Sistem alarm yang dapat disesuaikan</li>
+                                <li>Stopwatch dengan fitur lap time</li>
+                                <li>Antarmuka yang responsif dan mudah digunakan</li>
+                            </ul>
+                            <p>Aplikasi ini dibangun menggunakan HTML, CSS, dan JavaScript murni tanpa library eksternal.</p>
+                            <p style="margin-top: 20px; padding: 15px; background-color: rgba(255,255,255,0.08); border-radius: 10px;">
+                                <i class="fas fa-code"></i> Dibuat dengan <i class="fas fa-heart" style="color: #e74c3c;"></i> untuk keperluan edukasi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2023 Jam Digital Modern | Dibuat dengan HTML, CSS, dan JavaScript</p>
+        </footer>
+    </div>
+
+    <script>
+        // Elemen DOM utama
+        const timeDisplay = document.getElementById('timeDisplay');
+        const dateDisplay = document.getElementById('dateDisplay');
+        const themeToggle = document.getElementById('themeToggle');
+        
+        // Menu tab functionality
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const menuPanels = document.querySelectorAll('.menu-panel');
+        
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and panels
+                menuTabs.forEach(t => t.classList.remove('active'));
+                menuPanels.forEach(p => p.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Show corresponding panel
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-panel`).classList.add('active');
+            });
+        });
+        
+        // Update waktu dan tanggal
+        function updateTime() {
+            const now = new Date();
+            
+            // Format waktu
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            
+            // Format 12/24 jam
+            const is24hFormat = document.getElementById('format24h').checked;
+            let amPm = '';
+            
+            if (!is24hFormat) {
+                amPm = hours >= 12 ? ' PM' : ' AM';
+                hours = hours % 12 || 12;
+            }
+            
+            // Tambahkan leading zero jika perlu
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            // Tampilkan detik berdasarkan pengaturan
+            const showSeconds = document.getElementById('showSeconds').checked;
+            const timeString = showSeconds 
+                ? `${hours}:${minutes}:${seconds}${amPm}`
+                : `${hours}:${minutes}${amPm}`;
+            
+            timeDisplay.textContent = timeString;
+            
+            // Format tanggal
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            
+            const dayName = days[now.getDay()];
+            const date = now.getDate();
+            const monthName = months[now.getMonth()];
+            const year = now.getFullYear();
+            
+            dateDisplay.textContent = `${dayName}, ${date} ${monthName} ${year}`;
+            
+            // Terapkan efek glow jika diaktifkan
+            const glowEffect = document.getElementById('glowEffect').checked;
+            if (glowEffect) {
+                timeDisplay.style.textShadow = '0 0 20px rgba(52, 152, 219, 0.8)';
+            } else {
+                timeDisplay.style.textShadow = 'none';
+            }
+        }
+        
+        // Toggle tema gelap/terang
+        let isDarkTheme = true;
+        themeToggle.addEventListener('click', () => {
+            isDarkTheme = !isDarkTheme;
+            
+            if (isDarkTheme) {
+                // Kembali ke tema gelap
+                document.body.style.background = 'linear-gradient(135deg, #1a2980, #26d0ce)';
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> Tema Gelap';
+            } else {
+                // Tema terang
+                document.body.style.background = 'linear-gradient(135deg, #8EC5FC, #E0C3FC)';
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> Tema Terang';
+            }
+        });
+        
+        // Pengaturan zona waktu
+        const timezoneSelect = document.getElementById('timezoneSelect');
+        const timezoneDisplay = document.getElementById('timezoneDisplay');
+        
+        timezoneSelect.addEventListener('change', function() {
+            const timezone = this.value;
+            let displayText = '';
+            
+            switch(timezone) {
+                case 'local':
+                    displayText = '<p>Zona waktu saat ini: <strong>Waktu Indonesia Barat (WIB)</strong></p><p>UTC Offset: <strong>UTC+7</strong></p>';
+                    break;
+                case 'UTC':
+                    displayText = '<p>Zona waktu saat ini: <strong>Waktu Universal (UTC)</strong></p><p>UTC Offset: <strong>UTC+0</strong></p>';
+                    break;
+                case 'America/New_York':
+                    displayText = '<p>Zona waktu saat ini: <strong>Eastern Time (New York)</strong></p><p>UTC Offset: <strong>UTC-5</strong></p>';
+                    break;
+                case 'Europe/London':
+                    displayText = '<p>Zona waktu saat ini: <strong>Waktu Greenwich (London)</strong></p><p>UTC Offset: <strong>UTC+0</strong></p>';
+                    break;
+                case 'Asia/Tokyo':
+                    displayText = '<p>Zona waktu saat ini: <strong>Waktu Standar Jepang (Tokyo)</strong></p><p>UTC Offset: <strong>UTC+9</strong></p>';
+                    break;
+                case 'Australia/Sydney':
+                    displayText = '<p>Zona waktu saat ini: <strong>Waktu Timur Australia (Sydney)</strong></p><p>UTC Offset: <strong>UTC+10</strong></p>';
+                    break;
+            }
+            
+            timezoneDisplay.innerHTML = displayText;
+        });
+        
+        // Alarm functionality
+        const setAlarmBtn = document.getElementById('setAlarmBtn');
+        const alarmList = document.getElementById('alarmList');
+        let alarms = [];
+        
+        setAlarmBtn.addEventListener('click', function() {
+            const alarmTime = document.getElementById('alarmTime').value;
+            if (!alarmTime) {
+                alert('Silakan pilih waktu untuk alarm');
+                return;
+            }
+            
+            // Format waktu alarm
+            const [hours, minutes] = alarmTime.split(':');
+            const alarm = {
+                id: Date.now(),
+                time: `${hours}:${minutes}`,
+                active: true
+            };
+            
+            alarms.push(alarm);
+            updateAlarmList();
+            
+            // Reset input
+            document.getElementById('alarmTime').value = '';
+        });
+        
+        function updateAlarmList() {
+            if (alarms.length === 0) {
+                alarmList.innerHTML = '<p>Tidak ada alarm yang diatur</p>';
+                return;
+            }
+            
+            let alarmHTML = '<h3 style="margin-bottom: 10px;">Alarm yang diatur:</h3>';
+            
+            alarms.forEach(alarm => {
+                alarmHTML += `
+                <div class="settings-option" style="margin-bottom: 10px;">
+                    <span>Alarm ${alarm.time} ${alarm.active ? '(Aktif)' : '(Nonaktif)'}</span>
+                    <div>
+                        <button class="control-btn" style="padding: 5px 10px; font-size: 0.9rem;" onclick="toggleAlarm(${alarm.id})">
+                            ${alarm.active ? 'Nonaktifkan' : 'Aktifkan'}
+                        </button>
+                        <button class="control-btn stop" style="padding: 5px 10px; font-size: 0.9rem; margin-left: 5px;" onclick="deleteAlarm(${alarm.id})">
+                            Hapus
+                        </button>
+                    </div>
+                </div>
+                `;
+            });
+            
+            alarmList.innerHTML = alarmHTML;
+        }
+        
+        // Fungsi global untuk alarm
+        window.toggleAlarm = function(id) {
+            alarms = alarms.map(alarm => {
+                if (alarm.id === id) {
+                    alarm.active = !alarm.active;
+                }
+                return alarm;
+            });
+            
+            updateAlarmList();
+        };
+        
+        window.deleteAlarm = function(id) {
+            alarms = alarms.filter(alarm => alarm.id !== id);
+            updateAlarmList();
+        };
+        
+        // Periksa alarm setiap detik
+        setInterval(() => {
+            const now = new Date();
+            const currentTime = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            
+            alarms.forEach(alarm => {
+                if (alarm.time === currentTime && alarm.active) {
+                    alert(`Alarm! Waktu sekarang ${currentTime}`);
+                    alarm.active = false; // Nonaktifkan alarm setelah berbunyi
+                    updateAlarmList();
+                }
+            });
+        }, 1000);
+        
+        // Stopwatch functionality
+        const stopwatchDisplay = document.getElementById('stopwatchDisplay');
+        const startStopwatchBtn = document.getElementById('startStopwatch');
+        const pauseStopwatchBtn = document.getElementById('pauseStopwatch');
+        const resetStopwatchBtn = document.getElementById('resetStopwatch');
+        const lapTimesContainer = document.getElementById('lapTimes');
+        
+        let stopwatchInterval;
+        let stopwatchTime = 0; // dalam milidetik
+        let stopwatchRunning = false;
+        let lapCount = 0;
+        
+        function formatStopwatchTime(ms) {
+            const hours = Math.floor(ms / 3600000);
+            const minutes = Math.floor((ms % 3600000) / 60000);
+            const seconds = Math.floor((ms % 60000) / 1000);
+            const milliseconds = Math.floor((ms % 1000) / 100);
+            
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${milliseconds}`;
+        }
+        
+        function updateStopwatch() {
+            stopwatchDisplay.textContent = formatStopwatchTime(stopwatchTime);
+        }
+        
+        startStopwatchBtn.addEventListener('click', function() {
+            if (stopwatchRunning) return;
+            
+            stopwatchRunning = true;
+            const startTime = Date.now() - stopwatchTime;
+            
+            stopwatchInterval = setInterval(() => {
+                stopwatchTime = Date.now() - startTime;
+                updateStopwatch();
+            }, 100);
+        });
+        
+        pauseStopwatchBtn.addEventListener('click', function() {
+            stopwatchRunning = false;
+            clearInterval(stopwatchInterval);
+        });
+        
+        resetStopwatchBtn.addEventListener('click', function() {
+            stopwatchRunning = false;
+            clearInterval(stopwatchInterval);
+            stopwatchTime = 0;
+            updateStopwatch();
+            lapCount = 0;
+            lapTimesContainer.innerHTML = '';
+        });
+        
+        // Tambah fitur lap time
+        document.getElementById('stopwatchToggle').addEventListener('click', function() {
+            if (stopwatchRunning) {
+                lapCount++;
+                const lapTime = document.createElement('div');
+                lapTime.style.padding = '10px';
+                lapTime.style.backgroundColor = 'rgba(255,255,255,0.08)';
+                lapTime.style.borderRadius = '5px';
+                lapTime.style.marginBottom = '5px';
+                lapTime.textContent = `Lap ${lapCount}: ${formatStopwatchTime(stopwatchTime)}`;
+                lapTimesContainer.prepend(lapTime);
+            }
+        });
+        
+        // Inisialisasi
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        // Event listeners untuk pengaturan
+        document.getElementById('showSeconds').addEventListener('change', updateTime);
+        document.getElementById('format24h').addEventListener('change', updateTime);
+        document.getElementById('glowEffect').addEventListener('change', updateTime);
+        
+        // Alert untuk tombol yang belum diimplementasi
+        document.getElementById('alarmToggle').addEventListener('click', () => {
+            // Aktifkan tab alarm
+            menuTabs.forEach(t => t.classList.remove('active'));
+            menuPanels.forEach(p => p.classList.remove('active'));
+            
+            document.querySelector('[data-tab="alarms"]').classList.add('active');
+            document.getElementById('alarms-panel').classList.add('active');
+        });
+    </script>
+</body>
+</html>
